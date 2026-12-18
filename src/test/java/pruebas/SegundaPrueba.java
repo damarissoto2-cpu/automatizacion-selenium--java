@@ -22,8 +22,8 @@ public class SegundaPrueba {
     public void alHacerClicEnElEnlaceSeAbreLaPaginaDeIana() {
         driver.get("https://example.com");
 
-        // Busca el enlace "More information..." y hace clic en él
-        driver.findElement(By.linkText("More information...")).click();
+        // Busca el enlace "Learn more" y hace clic en él
+        driver.findElement(By.linkText("Learn more")).click();
 
         String urlActual = driver.getCurrentUrl();
 
