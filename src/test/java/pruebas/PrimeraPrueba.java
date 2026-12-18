@@ -5,16 +5,17 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import paginas.PaginaInicio;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * Primera prueba automatizada con Selenium y JUnit 5.
  *
- * <p>Abre la página {@code https://example.com} en Chrome y verifica que
- * el título de la página sea exactamente "Example Domain".</p>
+ * <p>Abre la página configurada en config.properties y verifica que el título
+ * sea exactamente "Example Domain".</p>
  *
- * <p>Para ejecutarla: en VS Code, panel Testing, botón ▶; o en la terminal, {@code mvn test}.</p>
+ * <p>Para ejecutarla: en VS Code, panel Testing, botón ▶; o doble clic en ejecutar.bat.</p>
  */
 public class PrimeraPrueba {
 
@@ -31,26 +32,24 @@ public class PrimeraPrueba {
     }
 
     /**
-     * Prueba: el título de la página de ejemplo es el esperado.
+     * Prueba: el título de la página es el esperado.
      *
      * <ol>
-     *   <li>Navega a {@code https://example.com}.</li>
+     *   <li>Abre la página principal con {@link PaginaInicio#abrir()}.</li>
      *   <li>Lee el título de la pestaña.</li>
      *   <li>Compara el título con "Example Domain". Si no coincide, la prueba falla.</li>
      * </ol>
      */
     @Test
     public void tituloDeLaPaginaEsCorrecto() {
-        driver.get("https://example.com");
+        PaginaInicio paginaInicio = new PaginaInicio(driver).abrir();
 
-        String titulo = driver.getTitle();
-
-        assertEquals("Example Domain", titulo);
+        assertEquals("Example Domain", paginaInicio.titulo());
     }
 
     /**
      * Se ejecuta después de cada prueba (anotación {@code @AfterEach}).
-     * Cierra el navegador aunque la prueba haya fallado, para no dejar ventanas abiertas.
+     * Cierra el navegador aunque la prueba haya fallado.
      */
     @AfterEach
     public void cerrarNavegador() {

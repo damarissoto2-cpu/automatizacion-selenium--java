@@ -1,0 +1,7 @@
+# Archivos generados por Maven (no se suben a GitHub)
+target/
+
+# Archivos del editor
+.vscode/
+.idea/
+*.iml

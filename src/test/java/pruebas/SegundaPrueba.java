@@ -3,20 +3,19 @@ package pruebas;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import paginas.PaginaInicio;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Segunda prueba automatizada: interacción con un enlace.
  *
- * <p>Abre {@code https://example.com}, hace clic en el enlace "Learn more"
+ * <p>Abre la página configurada, hace clic en el enlace indicado en config.properties
  * y verifica que la navegación haya llevado a una página de {@code iana.org}.</p>
  *
- * <p>Nota: el texto del enlace depende del sitio. Si example.com cambia su redacción,
- * hay que actualizar el texto en {@code By.linkText}.</p>
+ * <p>Si el sitio cambia el texto del enlace, actualiza {@code texto.enlace} en config.properties.</p>
  */
 public class SegundaPrueba {
 
@@ -36,21 +35,18 @@ public class SegundaPrueba {
      * Prueba: al hacer clic en el enlace, el navegador llega a iana.org.
      *
      * <ol>
-     *   <li>Navega a {@code https://example.com}.</li>
-     *   <li>Busca el enlace cuyo texto visible es "Learn more" y hace clic.</li>
-     *   <li>Lee la URL actual del navegador.</li>
+     *   <li>Abre la página principal con {@link PaginaInicio#abrir()}.</li>
+     *   <li>Hace clic en el enlace configurado.</li>
      *   <li>Verifica que la URL contenga "iana.org". Si no, la prueba falla y muestra la URL real.</li>
      * </ol>
      */
     @Test
     public void alHacerClicEnElEnlaceSeAbreLaPaginaDeIana() {
-        driver.get("https://example.com");
+        PaginaInicio paginaInicio = new PaginaInicio(driver).abrir();
 
-        // Busca el enlace por su texto visible y hace clic en él
-        driver.findElement(By.linkText("Learn more")).click();
+        paginaInicio.clicEnEnlace();
 
-        String urlActual = driver.getCurrentUrl();
-
+        String urlActual = paginaInicio.urlActual();
         assertTrue(urlActual.contains("iana.org"),
                 "Se esperaba una URL de iana.org, pero fue: " + urlActual);
     }
